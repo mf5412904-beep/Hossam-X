@@ -1,142 +1,88 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>I Love You, Rawda ❤️</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>System Warning</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #ff758c, #ffb199, #ffc3a0);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  overflow: hidden;
-  color: white;
+background:#000;
+color:#00ff41;
+font-family:monospace;
+padding:20px;
 }
-
-.container {
-  width: 90%;
-  max-width: 420px;
-  padding: 35px 20px;
-  background: rgba(255,255,255,0.17);
-  border: 1px solid rgba(255,255,255,0.4);
-  border-radius: 25px;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 35px rgba(0,0,0,0.15);
-}
-
-.heart {
-  font-size: 75px;
-  animation: beat 1s infinite;
-}
-
 h1 {
-  direction: ltr;
-  font-size: 29px;
-  margin: 15px 0;
+color:red;
+text-align:center;
+text-shadow:0 0 15px red;
 }
-
-p {
-  font-size: 19px;
-  line-height: 2;
+#log {
+font-size:17px;
+line-height:2;
 }
-
-button {
-  border: none;
-  border-radius: 30px;
-  padding: 14px 28px;
-  background: white;
-  color: #ff5277;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-#message {
-  display: none;
-  margin-top: 20px;
-  font-size: 19px;
-  line-height: 2;
-}
-
-@keyframes beat {
-  50% { transform: scale(1.25); }
-}
-
-.floating {
-  position: absolute;
-  bottom: -40px;
-  animation: float 7s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes float {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
+.red {color:red;}
+#end {
+display:none;
+text-align:center;
+color:white;
+margin-top:40px;
 }
 </style>
 </head>
-
 <body>
 
-<div class="container">
-  <div class="heart">❤️</div>
+<h1>⚠ SYSTEM BREACHED</h1>
+<div id="log"></div>
 
-  <h1>I Love You, Rawda</h1>
-
-  <p>
-    إلى أجمل شخص في حياتي
-    <br>
-    وجودك له معنى مختلف ❤️
-  </p>
-
-  <button onclick="showMessage()">
-    اضغطي هنا ❤️
-  </button>
-
-  <div id="message">
-    بحبك يا روضة ❤️
-    <br>
-    ومهما كتبت من كلام
-    <br>
-    مش هيقدر يوصف اللي جوا قلبي.
-    <br>
-    أنتِ حكاية جميلة في حياتي.
-  </div>
+<div id="end">
+<h1>😂 مقلب يا بطل!</h1>
+<h2>حسام بيهزر معاك ❤️</h2>
+<p>محدش اخترق جهازك ولا حصل أي ضرر.</p>
 </div>
 
 <script>
-function showMessage() {
-  document.getElementById("message").style.display = "block";
+const msgs = [
+"تم اختراق جهازك بواسطة حسام...",
+"جاري فحص ملفات الهاتف...",
+"تم اكتشاف ملف مشبوه!",
+"جاري تحليل بيانات النظام...",
+"تم رصد اتصال مجهول!",
+"تحذير: النظام في خطر!",
+"جاري البحث عن الملفات المخفية...",
+"تم اكتشاف نشاط غريب!",
+"محاولة الاتصال بالسيرفر...",
+"فشل الاتصال بالسيرفر!",
+"جاري إعادة تشغيل النظام...",
+"تم اكتشاف محاولة إغلاق الصفحة!",
+"جاري تحليل البيانات الوهمية...",
+"تحذير: عملية غير معروفة!",
+"تم تفعيل وضع الرعب!",
+"جاري إنهاء العمليات...",
+"حسام متصل الآن...",
+"جاري حذف آثار الاختراق الوهمي...",
+"تم إيقاف جميع العمليات!",
+"تم كشف المقلب بنجاح!"
+];
+
+let i = 0;
+
+function run() {
+if (i < msgs.length) {
+let d = document.createElement("div");
+d.className = [3,5,8,9,13].includes(i) ? "red" : "";
+d.textContent =
+"[" + String(i+1).padStart(2,"0") + "/20] " + msgs[i];
+
+document.getElementById("log").appendChild(d);
+i++;
+setTimeout(run,1300);
+} else {
+document.getElementById("end").style.display="block";
+}
 }
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "floating";
-  heart.innerHTML = "❤️";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (15 + Math.random() * 25) + "px";
-  heart.style.animationDuration = (4 + Math.random() * 5) + "s";
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 9000);
-}
-
-setInterval(createHeart, 600);
+setTimeout(run,700);
 </script>
 
 </body>
 </html>
-
